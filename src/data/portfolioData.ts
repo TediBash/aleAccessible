@@ -1,0 +1,10 @@
+import {MediaCardItem,TagBadge,YellowBoxSection,ScriptShowcaseSection} from '../models';
+import data from './original.json';
+const titles=[['SPY × FAMILY','The Witcher · S1','The Witcher · S2','The Witcher · S3','The Witcher · S4'],['Old Money · S1','Off Track','Off Track 2','Bad Boas: Almost Cops','Les Orphelins'],['Chainsaw Man – The Movie: Reze Arc','Gachiakuta','Best of the Best','The Wonderfools','72 Hours'],['Dorohedoro · S1 / S2','Witch Hat Atelier','That Time I Got Reincarnated as a Slime: Tears of the Azure Sea','Mushoku Tensei','Daemons of the Shadow Realm']];
+const groups=['Series & stories','Feature films','New worlds','Animation'];
+export const yellowBoxesList=titles.map((row,r)=>new YellowBoxSection(`collection-${r}`,data.groupAlts[r],row.map((title,c)=>new MediaCardItem(`project-${r}-${c}`,title,`/images/poster-${r}-${c}.webp`,`Poster for ${title}. ${r===3?'Anime artwork.':''}`,[new TagBadge(r===3||(r===0&&c===0)?'CC':'AD')],r===0&&c===4?'witcher':r===1&&c===3?'bad-boas':undefined)),groups[r]));
+export const scriptShowcasesList=data.cases.map(x=>new ScriptShowcaseSection(x.id,x.title,x.context,x.imageUrl,x.imageAltText,x.metadata,x.samples));
+export const profile=data.profile.map(x=>x.replace('in in Translation','in Translation').replace('Paromount+','Paramount+'));
+export const email='alessia.bosio1998@gmail.com';
+export const linkedin='https://www.linkedin.com/in/alessia-bosio/';
+export const notion='https://aleaccessibileaudiodescription.notion.site/Alessia-Bosio-is-AleAccessibile-2efb05421a75804191c9c6f1ad4c9f12';
